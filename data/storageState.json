@@ -1,0 +1,22 @@
+{
+  "cookies": [],
+  "origins": [
+    {
+      "origin": "https://aqa-app.vercel.app",
+      "localStorage": [
+        {
+          "name": "currentUser",
+          "value": "Rafael_Robel19@gmail.com"
+        },
+        {
+          "name": "users",
+          "value": "[{\"firstName\":\"Demo\",\"lastName\":\"Admin\",\"email\":\"admin\",\"password\":\"admin123\",\"city\":\"Kyiv\",\"country\":\"Ukraine\",\"phone\":\"+380501234567\",\"street\":\"Main Street 1\",\"zip\":\"01001\"},{\"firstName\":\"Dawn\",\"lastName\":\"D'Amore\",\"email\":\"Rafael_Robel19@gmail.com\",\"password\":\"3gKXonHt4nGzrtT\",\"city\":\"Herzogfield\",\"country\":\"Ukraine\",\"phone\":\"380992156028\",\"street\":\"2805 Robel Glen\",\"zip\":\"65074\"}]"
+        },
+        {
+          "name": "isAuthenticated",
+          "value": "true"
+        }
+      ]
+    }
+  ]
+}

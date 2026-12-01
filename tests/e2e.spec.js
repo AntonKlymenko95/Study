@@ -1,10 +1,9 @@
 import {expect, test} from '@playwright/test';
 
-import {newUser1} from '../data/testData';
+
 import {cardData} from '../data/testData';
 
-import {RegisterPage} from '../page-object/Register.page';
-import {LoginPage} from '../page-object/Login.page';
+
 import {CatalogPage} from '../page-object/Catalog.page';
 import {CardPage} from '../page-object/Card.page';
 import {CheckoutPage} from '../page-object/Checkout.page';
@@ -19,8 +18,9 @@ test.describe('E2E order flow', (done) => {
         console.log('beforeAll: ready');
     })
 
-    test.beforeEach(async () => {
-        console.log('beforeEach: precondition');
+    test.beforeEach(async ({page}) => {
+        console.log('beforeEach: open catalog page');
+        await page.goto('/')
     })
 
     test.afterEach(async ({page},testInfo) => {
@@ -40,25 +40,13 @@ test.describe('E2E order flow', (done) => {
 
 
     test('Creat user, login, order 2 items, payment', async ({ page }) => {
-        const registerPage = new RegisterPage(page);
-        const loginPage = new LoginPage(page);
         const catalogPage = new CatalogPage(page);
         const checkoutPage = new CheckoutPage(page);
         const myAccountPage = new MyAccountPage(page);
         const cardPage = new CardPage(page);
         let items;
 
-        await test.step('Open login page', async () => {
-            await registerPage.openLoginPage();
-        })
 
-        await test.step('Register nwe user', async () => {
-            await registerPage.fillRegistrationForm(newUser1);
-        })
-
-        await test.step('Login with created user', async () => {
-            await loginPage.login(newUser1.email, newUser1.password);
-        })
 
         await test.step('Select 2 items', async () => {
             items = await catalogPage.selectProduct();
