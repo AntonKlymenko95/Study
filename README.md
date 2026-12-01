@@ -1,52 +1,59 @@
-# Playwright Learning
+# Playwright Test Framework
 
-Учебный репозиторий: прохожу курс по автоматизации тестирования на **Playwright + JavaScript**.
-Цель — не идеальный код, а видимый прогресс: от первых тестов до нормальной архитектуры фреймворка.
+A practice project for building a Playwright test framework in JavaScript: UI end-to-end tests built on the Page Object Model, plus API tests.
 
-## Стек
+## Stack
 
-- [Playwright](https://playwright.dev/) — автотесты в браузере
-- JavaScript (ES Modules)
-- Page Object Model — страницы вынесены в отдельные классы
-- `dotenv` — тестовые данные (креды) не хранятся в коде
+- [Playwright Test](https://playwright.dev/) (`@playwright/test`)
+- JavaScript (ES modules)
+- Page Object Model
+- [`@faker-js/faker`](https://fakerjs.dev/) for generated test data
+- `dotenv` for environment configuration (base URLs, payment test data)
 
-## Структура
+## Project structure
 
 ```
-tests/          — тестовые сценарии
-page-object/    — классы страниц (Login, Register, Catalog, Card)
-data/           — тестовые данные
-playwright.config.js
+tests/
+  e2e.spec.js        UI end-to-end order flow
+  API.spec.js        API tests (GET, POST, PATCH)
+page-object/         Page classes: Register, Login, Catalog, Card, Checkout, MyAccount
+data/testData.js     Test data (generated users, card data, API payloads)
+playwright.config.js Projects: e2e-tests, api-tests
 ```
 
-## Что покрыто сейчас
+## What is covered
 
-Сквозной сценарий (`tests/e2e.spec.js`):
-1. Регистрация нового пользователя
-2. Авторизация
-3. Переход в каталог и выбор товара
-4. Проверка деталей товара и итоговой цены на карточке
+**E2E (`e2e.spec.js`)** — one order flow, split into `test.step` blocks:
+registration, login, adding 2 products to the cart, verifying cart contents and total price, paying at checkout, verifying the order and the total in the account page, logout.
+It also uses `beforeAll` / `beforeEach` / `afterEach` / `afterAll` hooks; a screenshot is saved when a test fails.
 
-## Запуск
+**API (`API.spec.js`)** — `GET /posts/1`, `POST /posts`, `PATCH /posts/1` with status code and response body checks.
+
+## Getting started
 
 ```bash
 npm install
-npx playwright test
+npx playwright install
 ```
 
-UI-режим (с визуальным дебагом):
+Create a `.env` file in the project root:
+
+```
+UI_BASE_URL=<base URL of the web app under test>
+API_BASE_URL=<base URL of the API under test>
+CARD_NUMBER=<test card number>
+CARD_DATE=<test card expiry date>
+```
+
+## Running tests
 
 ```bash
-npx playwright test --ui
+npm run ui-e2e   # UI end-to-end tests (project: e2e-tests)
+npm run api      # API tests (project: api-tests)
 ```
 
-Перед запуском нужен файл `.env` в корне проекта (не коммитится, см. `.gitignore`):
+Open the HTML report of the last run:
 
+```bash
+npx playwright show-report
 ```
-NEW_USER_1_EMAIL=...
-NEW_USER_1_PASSWORD=...
-```
-
-## Статус
-
-🚧 В процессе обучения — репозиторий обновляется по ходу курса.
