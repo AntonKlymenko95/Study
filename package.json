@@ -1,7 +1,7 @@
 {
-  "name": "AQA",
+  "name": "playwright-study",
   "version": "1.0.0",
-  "description": "",
+  "description": "Playwright + JavaScript test framework: UI e2e tests with Page Object Model and API tests",
   "main": "index.js",
   "scripts": {
     "ui-e2e": "npx playwright test --project=e2e-tests",
